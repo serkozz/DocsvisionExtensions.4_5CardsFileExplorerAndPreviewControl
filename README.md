@@ -9,6 +9,11 @@
 использовать контрол `CardsFileExplorerAndPreviewFor4_5` в конструкторе
 разметок.
 
+## Скриншоты
+
+![Раз](./src/assets/Screen1.PNG)
+![Два](./src/assets/Screen2.PNG)
+
 ## Возможности
 
 ### Список файлов карточки
