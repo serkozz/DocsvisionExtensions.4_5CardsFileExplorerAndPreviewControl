@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Controls>
+    <Control Name="CardsFileExplorerAndPreviewFor4_5" DisplayName="CardsFileExplorerAndPreviewFor4_5">
+        <Properties>
+            <Property Type="Name" />
+            <Property Type="Visibility" />
+
+            <Property Name="PreviewContainerName"
+                Tooltip="Имя контрола на разметке, в который будет встроен предпросмотрщик файла"
+                Category="BehaviorCategory" DataType="System.String" />
+        </Properties>
+        <Events>
+        </Events>
+    </Control>
+</Controls>

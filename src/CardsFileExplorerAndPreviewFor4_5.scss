@@ -1,0 +1,233 @@
+// Стили контрола CardsFileExplorerAndPreviewFor4_5.
+// Все классы имеют уникальный префикс ofe-, чтобы перебивать стандартные стили Docsvision
+// (в том числе .dv-control, .system-filelist, .table-helper-row и т.п.).
+
+$cfe_4_5-prefix: "cfe";
+
+.#{$cfe_4_5-prefix}-root {
+    width: 100%;
+    min-width: 10px;
+    box-sizing: border-box;
+
+    * {
+        box-sizing: border-box;
+    }
+}
+
+.#{$cfe_4_5-prefix}-file-table {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.#{$cfe_4_5-prefix}-file-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-bottom: 1px solid #e3e6eb;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.#{$cfe_4_5-prefix}-file-row-main {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 4px 8px;
+    cursor: pointer;
+    background: transparent;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+        background: #f2f6fb;
+    }
+
+    &_selected {
+        background: #e6f0fb;
+    }
+}
+
+.#{$cfe_4_5-prefix}-file-icon-cell {
+    flex: 0 0 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.#{$cfe_4_5-prefix}-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    background: #d9e4f2;
+    color: #2b4a72;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    overflow: hidden;
+}
+
+.#{$cfe_4_5-prefix}-file-name-cell {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 8px;
+}
+
+.#{$cfe_4_5-prefix}-file-name {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #1f4e9c;
+    font-size: 14px;
+    line-height: 20px;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.#{$cfe_4_5-prefix}-file-version-cell {
+    flex: 0 0 auto;
+    padding: 0 8px;
+}
+
+.#{$cfe_4_5-prefix}-file-version {
+    color: #6b7683;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.#{$cfe_4_5-prefix}-file-actions-cell {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.#{$cfe_4_5-prefix}-download-button {
+    padding: 3px 10px;
+    border: 1px solid #c3d0e0;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #2b4a72;
+    font-size: 12px;
+    line-height: 18px;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+        background: #eef4fb;
+        border-color: #9db6d4;
+    }
+}
+
+.#{$cfe_4_5-prefix}-versions-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border: 1px solid #c3d0e0;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #2b4a72;
+    font-size: 12px;
+    line-height: 18px;
+    cursor: pointer;
+
+    &:hover {
+        background: #eef4fb;
+        border-color: #9db6d4;
+    }
+
+    &_opened {
+        background: #e6f0fb;
+        border-color: #9db6d4;
+    }
+}
+
+.#{$cfe_4_5-prefix}-versions-toggle-arrow {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #2b4a72;
+    transition: transform 0.15s ease;
+
+    .#{$cfe_4_5-prefix}-versions-toggle_opened & {
+        transform: rotate(180deg);
+    }
+}
+
+// Дропдаун истории версий
+.#{$cfe_4_5-prefix}-versions {
+    position: absolute;
+    top: 100%;
+    right: 8px;
+    z-index: 1000;
+    min-width: 220px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 4px 0;
+    border: 1px solid #c3d0e0;
+    border-radius: 4px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.#{$cfe_4_5-prefix}-versions-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #333333;
+
+    &:hover {
+        background: #f2f6fb;
+    }
+
+    &_selected {
+        background: #e6f0fb;
+    }
+}
+
+.#{$cfe_4_5-prefix}-versions-item-version {
+    white-space: nowrap;
+}
+
+// Сообщения предпросмотра
+.#{$cfe_4_5-prefix}-preview-message {
+    padding: 8px 10px;
+    color: #6b7683;
+    font-size: 13px;
+
+    &_error {
+        color: #b3261e;
+    }
+}
+
+// Сообщение внутри контейнера предпросмотра, если файл отобразить не удалось
+.#{$cfe_4_5-prefix}-preview-unavailable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    padding: 16px;
+    box-sizing: border-box;
+    color: #6b7683;
+    font-size: 14px;
+    text-align: center;
+    background: #f7f8fa;
+}
